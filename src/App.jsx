@@ -10,12 +10,31 @@ function App() {
   // Estado para la navegación
   const [currentView, setCurrentView] = useState('home');
   
-  // Estado para las transacciones (aquí vive toda la data)
+  // Estado para las transacciones
   const [transacciones, setTransacciones] = useState([]);
+
+  // Estado para los presupuestos (NUEVO)
+  const [presupuestos, setPresupuestos] = useState({
+  'Alimentación': 0,    
+  'Transporte': 0,
+  'Vivienda': 0,
+  'Entretenimiento': 0,
+  'Salud': 0,
+  'Educación': 0,       
+  'Otros': 0
+});
 
   // Función para agregar una nueva transacción
   const agregarTransaccion = (nuevaTransaccion) => {
     setTransacciones(prevTransacciones => [...prevTransacciones, nuevaTransaccion]);
+  };
+
+  // Función para actualizar presupuesto de una categoría (NUEVO)
+  const actualizarPresupuesto = (categoria, monto) => {
+    setPresupuestos(prevPresupuestos => ({
+      ...prevPresupuestos,
+      [categoria]: monto
+    }));
   };
 
   // Renderizar la vista actual
@@ -35,6 +54,8 @@ function App() {
         return (
           <GestionarPresupuesto 
             transacciones={transacciones}
+            presupuestos={presupuestos}
+            onActualizarPresupuesto={actualizarPresupuesto}
             onNavigate={setCurrentView}
           />
         );
@@ -42,11 +63,13 @@ function App() {
         return (
           <MisEstadisticas 
             transacciones={transacciones}
+            presupuestos={presupuestos}
             onNavigate={setCurrentView}
           />
         );
       case 'about':
-        return <AboutUs />;
+        return <AboutUs 
+              onNavigate={setCurrentView} />;
       default:
         return <Home />;
     }

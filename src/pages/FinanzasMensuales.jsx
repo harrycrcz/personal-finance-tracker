@@ -1,32 +1,16 @@
 import Footer from '../components/Footer';
 import TransactionForm from '../components/TransactionForm';
+import { 
+  obtenerTransaccionesMesActual,
+  calcularTotalIngresos,
+  calcularTotalGastos,
+} from '../utils/financeUtils';
 
 function FinanzasMensuales({ transacciones, onAgregarTransaccion, onNavigate }) {
   
-  // Función helper: filtra transacciones del mes actual
-  const obtenerTransaccionesMesActual = () => {
-    const hoy = new Date();
-    const mesActual = hoy.getMonth();
-    const anioActual = hoy.getFullYear();
-
-    return transacciones.filter(t => {
-      const fechaTransaccion = new Date(t.fecha);
-      return fechaTransaccion.getMonth() === mesActual && 
-             fechaTransaccion.getFullYear() === anioActual;
-    });
-  };
-
-  const transaccionesMes = obtenerTransaccionesMesActual();
-
-  // Función helper: calcula totales
-  const totalIngresos = transaccionesMes
-    .filter(t => t.tipo === 'ingreso')
-    .reduce((sum, t) => sum + t.monto, 0);
-
-  const totalGastos = transaccionesMes
-    .filter(t => t.tipo === 'gasto')
-    .reduce((sum, t) => sum + t.monto, 0);
-
+  const transaccionesMes = obtenerTransaccionesMesActual(transacciones);
+  const totalIngresos = calcularTotalIngresos(transaccionesMes);
+  const totalGastos = calcularTotalGastos(transaccionesMes);
   const balance = totalIngresos - totalGastos;
 
   return (
@@ -98,8 +82,23 @@ function FinanzasMensuales({ transacciones, onAgregarTransaccion, onNavigate }) 
               </div>
             )}
           </div>
-        </div>
-      </div>
+           {/* Botones de navegación */}
+          <div className="mt-6 space-y-3">
+            <button
+              onClick={() => onNavigate('presupuesto')}
+              className="w-full bg-secondary hover:bg-primary-light text-primary-dark font-semibold py-3 rounded-lg transition-colors"
+            >
+              Gestionar Presupuesto
+            </button>
+            <button
+              onClick={() => onNavigate('estadisticas')}
+              className="w-full bg-secondary hover:bg-primary-light text-primary-dark font-semibold py-3 rounded-lg transition-colors"
+            >
+              Ver Estadísticas Generales
+            </button>
+          </div>
+            </div>
+          </div>
 
       <Footer />
     </div>

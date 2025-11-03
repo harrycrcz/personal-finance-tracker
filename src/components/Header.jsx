@@ -14,7 +14,7 @@ function Header({ onNavigate }) {
               <div className="w-12 h-12 rounded-lg flex items-center justify-center">
                 <img src={logo} alt='Fearless Budget' className='w-14 h-14'/>
               </div>
-              <span className="text-2xl font-bold text-primary-dark">Finance Tracker</span>
+              <span className="text-2xl font-bold text-primary-dark">Fearless Budget</span>
             </button>
           </div>
           

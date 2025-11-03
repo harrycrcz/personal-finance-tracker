@@ -1,15 +1,15 @@
 import { useState } from 'react';
+import { CATEGORIAS_GASTO } from '../utils/financeUtils';
 
 function TransactionForm({ onAgregarTransaccion, onNavigate }) {
-  // Estado local del formulario (vive SOLO aquí)
   const [tipo, setTipo] = useState('gasto');
   const [monto, setMonto] = useState('');
   const [categoria, setCategoria] = useState('');
 
-  // Categorías fijas según el tipo
+  // Categorías
   const categorias = {
     ingreso: ['Salario', 'Freelance', 'Inversiones', 'Otros'],
-    gasto: ['Alimentación', 'Transporte', 'Vivienda', 'Entretenimiento', 'Salud', 'Educación', 'Otros']
+    gasto: CATEGORIAS_GASTO 
   };
 
   // Función para manejar el envío del formulario
@@ -17,8 +17,12 @@ function TransactionForm({ onAgregarTransaccion, onNavigate }) {
     e.preventDefault();
     
     // Validación básica
-    if (!monto || !categoria) {
-      alert('Por favor completá todos los campos');
+    if (!monto || monto <= 0) {
+      alert('Por favor ingresá un monto válido mayor a 0');
+      return;
+    }
+    if (!categoria) {
+      alert('Por favor seleccioná una categoría');
       return;
     }
 
@@ -131,22 +135,6 @@ function TransactionForm({ onAgregarTransaccion, onNavigate }) {
           Agregar Transacción
         </button>
       </form>
-
-      {/* Botones de navegación */}
-      <div className="mt-6 space-y-3">
-        <button
-          onClick={() => onNavigate('presupuesto')}
-          className="w-full bg-secondary hover:bg-primary-light text-primary-dark font-semibold py-3 rounded-lg transition-colors"
-        >
-          Gestionar Presupuesto
-        </button>
-        <button
-          onClick={() => onNavigate('estadisticas')}
-          className="w-full bg-secondary hover:bg-primary-light text-primary-dark font-semibold py-3 rounded-lg transition-colors"
-        >
-          Ver Estadísticas Generales
-        </button>
-      </div>
     </div>
   );
 }
